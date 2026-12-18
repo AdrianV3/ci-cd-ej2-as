@@ -1,0 +1,22 @@
+name: test sumar
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  sumar:
+    runs-on: ubuntu-latest
+
+    permissions: 
+      security-events: write
+    steps:
+      - name: Descargar
+        uses: actions/checkout@v7
+
+      - name: Analizar calidad codigo
+        uses: advanced-security/python-lint-code-scanning-action@v1
+        with:
+          linter: pylint
+    
